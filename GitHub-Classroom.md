@@ -11,6 +11,8 @@ git config --global credential.helper 'cache --timeout=180' # remember username/
 foreach s ("username1" "username2" "username3")
   git clone --depth=1 https://github.com/UNGPhysics/lab"$labNo"-"$s".git
 end
+
+git credential-cache exit # forget username/password
 ```
 
 ```
@@ -35,6 +37,8 @@ foreach s ("username1" "username2" "username3")
   endif
 
 end
+
+git credential-cache exit # forget username/password
 ```
 
 TAs can be added as "collaborators" to the students' (private) repositories but this has to be done manually through the web interface. A possible (untested) work-around is to do:
